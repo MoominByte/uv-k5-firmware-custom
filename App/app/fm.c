@@ -107,6 +107,7 @@ void FM_TurnOff(void)
     AUDIO_AudioPathOff();
     gEnableSpeaker = false;
 
+    UART_Send("FM_TurnOff()\r\n", strlen("FM_TurnOff()\r\n"));
     BK1080_Init0();
 
     gUpdateStatus  = true;
@@ -615,6 +616,7 @@ void FM_Start(void)
     gFM_ScanState             = FM_SCAN_OFF;
     gFM_RestoreCountdown_10ms = 0;
 
+    UART_Send("FM_Start()\r\n", strlen("FM_Start()\r\n"));
     BK1080_Init(gEeprom.FM_FrequencyPlaying, gEeprom.FM_Band/*, gEeprom.FM_Space*/);
 
     AUDIO_AudioPathOn();

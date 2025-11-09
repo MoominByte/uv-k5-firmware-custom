@@ -511,7 +511,10 @@ void APP_StartListening(FUNCTION_Type_t function)
 
 #ifdef ENABLE_FMRADIO
     if (gFmRadioMode)
+    {
+        UART_Send("APP_StartListening()\r\n", strlen("APP_StartListening()\r\n"));
         BK1080_Init0();
+    }
 #endif
 
     // clear the other vfo's rssi level (to hide the antenna symbol)

@@ -338,6 +338,9 @@ void Main(void)
         }
         #ifdef ENABLE_FMRADIO
         else if (gEeprom.CURRENT_STATE == 3) {
+            #ifdef ENABLE_UART
+            UART_Send("ACTION_FM()\r\n", strlen("ACTION_FM()\r\n"));
+            #endif
             ACTION_FM();
             GUI_SelectNextDisplay(gRequestDisplayScreen);
         }
@@ -348,7 +351,11 @@ void Main(void)
         }
         #endif
     #endif
-        
+    
+    #ifdef ENABLE_UART
+        UART_Send("MAIN()\r\n", strlen("MAIN()\r\n"));
+    #endif
+    
     while (true) {
         APP_Update();
 

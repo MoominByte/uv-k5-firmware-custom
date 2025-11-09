@@ -180,6 +180,7 @@ void BOARD_Init(void)
     BOARD_ADC_Init();
     ST7565_Init();
 #ifdef ENABLE_FMRADIO
+    UART_Send("BOARD_Init()\r\n", strlen("BOARD_Init()\r\n"));
     BK1080_Init0();
 #endif
 

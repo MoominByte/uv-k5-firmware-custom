@@ -47,6 +47,8 @@ void BK1080_Init(uint16_t freq, uint8_t band/*, uint8_t space*/)
 {
     unsigned int i;
 
+    UART_Send("BK1080_Init()\r\n", strlen("BK1080_Init()\r\n"));
+
     if (freq) {
         GPIO_ResetOutputPin(GPIO_PIN_BK1080);
 

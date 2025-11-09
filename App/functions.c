@@ -162,7 +162,10 @@ void FUNCTION_Transmit()
 
 #if defined(ENABLE_FMRADIO)
     if (gFmRadioMode)
+    {
+        UART_Send("FUNCTION_Transmit()\r\n", strlen("FUNCTION_Transmit()\r\n"));
         BK1080_Init0();
+    }
 #endif
 
 #ifdef ENABLE_ALARM
